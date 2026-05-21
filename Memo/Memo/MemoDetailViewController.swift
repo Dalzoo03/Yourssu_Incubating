@@ -10,7 +10,16 @@ import SnapKit
 
 class MemoDetailViewController: UIViewController {
     
-    var memo: Memo?
+    private let memo: Memo?
+    
+    init(memo: Memo) {
+        self.memo = memo
+        super.init(nibName: nil, bundle: nil)
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
     
     private let memoTitleLabel: UILabel = {
         let label = UILabel()
@@ -41,12 +50,13 @@ class MemoDetailViewController: UIViewController {
         stackView.addArrangedSubview(memoTitleLabel)
         stackView.addArrangedSubview(memoContentTextView)
         
-        view.addSubview(stackView)
+        view.addSubview(stackView)  
     }
     
     private func setupAutoLayout() {
         stackView.snp.makeConstraints { make in
-            make.top.leading.trailing.equalTo(view.safeAreaLayoutGuide)
+            make.top.equalTo(view.safeAreaLayoutGuide).offset(20)
+            make.horizontalEdges.equalTo(view.safeAreaLayoutGuide).inset(20)
         }
     }
     
@@ -58,3 +68,4 @@ class MemoDetailViewController: UIViewController {
         
     }
 }
+

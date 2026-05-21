@@ -36,7 +36,7 @@ class MemoListViewController: UIViewController {
     
     private func setupUI() {
         view.backgroundColor = .systemBackground
-        title = "메모 목록"
+        self.title = "메모 목록"
         
         navigationItem.rightBarButtonItem = UIBarButtonItem(barButtonSystemItem: .add, target: self, action: #selector(addButtonTapped))
         
@@ -98,8 +98,7 @@ extension MemoListViewController : UITableViewDataSource, UITableViewDelegate {
         
         let selectedMemo = memos[indexPath.row]
         
-        let memoDetailViewController = MemoDetailViewController()
-        memoDetailViewController.memo = selectedMemo
+        let memoDetailViewController = MemoDetailViewController(memo:selectedMemo)
         navigationController?.pushViewController(memoDetailViewController, animated: true)
 
     }
